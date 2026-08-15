@@ -1,0 +1,289 @@
+:root {
+  /* Clean Modern SaaS Palette */
+  --bg: #09090b;
+  --hk-body-color: #09090b;
+  --hk-text-color: #f4f4f5;
+  --hk-chart-color: #3b82f6;
+  --hk-table-color: #141417;
+  --hk-button-color: #3b82f6;
+  --hk-button-hover-color: #2563eb;
+  --hk-input-color: #3b82f6;
+  --hk-radius: 10px;
+  --surface: #141417;
+  --surface-hover: #1c1c21;
+  --border: #27272a;
+  --border-focus: #3f3f46;
+
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --radius-card: 8px;
+  --radius-widget: 6px;
+  --spacing: 16px;
+  --gutter: 24px;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --transition: all 0.15s ease-in-out;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--hk-body-color, var(--bg));
+  color: var(--hk-text-color, var(--text-primary));
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--gutter);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hk-container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.hk-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--hk-radius, var(--radius-card));
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  transition: var(--transition);
+}
+
+.hk-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing);
+  width: 100%;
+}
+
+.hk-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  width: 100%;
+}
+
+.hk-grid {
+  display: grid;
+  gap: var(--spacing);
+  width: 100%;
+}
+
+.hk-text {
+  font-size: 0.95rem;
+  color: var(--hk-text-color, var(--text-primary));
+}
+
+.hk-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.hk-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.hk-mono {
+  font-family: var(--font-mono);
+}
+
+.hk-button {
+  background-color: var(--hk-button-color, var(--accent));
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: var(--hk-radius, var(--radius-widget));
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hk-button:hover {
+  background-color: var(--hk-button-hover-color, var(--accent-hover));
+}
+
+.hk-button:active {
+  transform: scale(0.98);
+}
+
+.hk-input {
+  background-color: var(--bg);
+  border: 1px solid var(--hk-input-color, var(--border));
+  border-radius: var(--hk-radius, var(--radius-widget));
+  color: var(--text-primary);
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  outline: none;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.hk-input:focus {
+  border-color: var(--hk-input-color, var(--accent));
+  background-color: var(--surface);
+}
+
+.hk-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--hk-radius, var(--radius-card));
+  background-color: var(--hk-table-color, var(--surface));
+}
+
+.hk-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.hk-table th, .hk-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.hk-table th {
+  background-color: rgba(255, 255, 255, 0.02);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.hk-table tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.hk-table td[contenteditable="true"] {
+  cursor: text;
+}
+
+.hk-table td[contenteditable="true"]:focus {
+  outline: 2px solid var(--accent);
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.hk-table-actions-header,
+.hk-table-actions {
+  width: 44px;
+  text-align: center;
+}
+
+.table-row-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--hk-radius, var(--radius-widget));
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.table-row-btn:hover {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.hk-chart-container {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background-color: var(--surface);
+  border: 1px solid var(--hk-chart-color, var(--border));
+  border-radius: var(--hk-radius, var(--radius-card));
+  padding: 16px;
+}
+
+.hk-divider {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 4px 0;
+}
+
+.table-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.table-btn {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 5px 10px;
+  border-radius: var(--hk-radius, var(--radius-widget));
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.table-btn:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-focus);
+}
+
+/* @media print styles for pristine paper / PDF export */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+  }
+
+  .hk-card, .hk-table-wrapper, .hk-chart-container {
+    background: #ffffff !important;
+    border: 1px solid #e5e5e5 !important;
+    box-shadow: none !important;
+  }
+
+  .hk-table th {
+    background-color: #f4f4f5 !important;
+    color: #333333 !important;
+  }
+
+  .hk-table td {
+    color: #111111 !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+  }
+
+  /* Hide interactive buttons & toolbars when printing */
+  .hk-button, .table-toolbar, .table-btn, .hk-print-btn {
+    display: none !important;
+  }
+}
