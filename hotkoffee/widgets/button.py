@@ -39,19 +39,20 @@ class ButtonWidget(Component):
         return f'<button id="{self.id}" class="hk-widget hk-button">{label}</button>'
 
 def button(value: Any = "Button", on_click: Optional[Callable] = None, **kwargs) -> ButtonWidget:
-    """Create a clickable button widget.
+    """Create a button widget.
 
-    Buttons are commonly used to trigger Python actions such as state updates,
-    server actions, or background jobs. The callback receives no arguments, so
-    any needed state should be captured from the surrounding scope.
+    Widget:
+        ButtonWidget (clickable action button).
 
-    Args:
-        value: Button label text or reactive value to show inside the button.
-        on_click: Zero-argument callback executed when the user clicks the button.
-        **kwargs: Extra component arguments such as layout placement or styling.
+    Accepted values:
+        value may be plain text or a reactive value.
+
+    Common options:
+        on_click: Zero-argument callback fired on click.
+        **kwargs: Extra layout/style/component options.
 
     Returns:
-        A registered ``ButtonWidget`` instance.
+        ButtonWidget: Registered button component.
 
     Example:
         count = hk.state(0)

@@ -1,7 +1,7 @@
 """HotKoffee public API.
 
 HotKoffee is a lightweight reactive UI framework for building interactive
-Python dashboards and web apps with a single, simple API.
+Python dashboards and web apps with a simple top-level API.
 
 Typical usage pattern:
     import hotkoffee as hk
@@ -15,10 +15,34 @@ Typical usage pattern:
     hk.button("Increment +1", on_click=increment)
     hk.run()
 
-The package exposes widgets, layout containers, state helpers, CSV utilities,
-and the app runner from the top-level ``hk`` namespace. Most components can be
-bound to a reactive ``State`` object so that updating ``.value`` refreshes the
-browser automatically.
+Public API overview:
+    hk.state(initial_value) -> reactive State container
+    hk.text(*args, **kwargs) -> text or HTML-like label widget
+    hk.title(value, **kwargs) -> page title
+    hk.button(value="Button", on_click=None, **kwargs) -> clickable button
+    hk.input(value=None, on_change=None, **kwargs) -> field; common types include
+        "text", "number", "checkbox", "color", and "colour"
+    hk.image(value="", **kwargs) -> image from URL, file path, or data URI
+    hk.chart(value=None, type="line", **kwargs) -> chart widget
+    hk.metric(title="Metric", value=0, **kwargs) -> KPI card
+    hk.status(title="Status", value=True, **kwargs) -> status indicator
+    hk.table(..., editable=True, max_rows=None, exportable=False, **kwargs)
+        -> live table widget
+    hk.print_button(label="🖨️ Print Page", **kwargs) -> browser print button
+    hk.toast(message, type="info", duration=4000) -> transient alert
+    hk.notifications(**kwargs) -> bell-style notification panel
+    hk.column(title=None, **kwargs), hk.row(**kwargs), hk.grid(title=None, columns=2, **kwargs), hk.card(title=None, **kwargs)
+        -> layout containers
+    hk.break_(**kwargs) -> divider/spacer
+    hk.read_csv(path, as_state=True), hk.save_csv(data_source, path)
+    hk.run_background(fn, *args, **kwargs) -> daemon worker thread
+    hk.set_config(config_string) -> apply theme values
+    hk.run(host="127.0.0.1", port=None, desktop=False, reload=False, open_browser=True, config=False)
+        -> launch the app
+
+Most widgets accept extra keyword options such as layout metadata, styling,
+placeholder text, and type-specific controls. If you want the details for a
+specific helper, use help(hk.metric), help(hk.input), help(hk.table), etc.
 """
 
 from hotkoffee.core.state import state, State
@@ -77,3 +101,8 @@ __all__ = [
     "save_csv",
     "run"
 ]
+
+
+def __dir__():
+    """Expose the public API names for discoverability in REPL and help tools."""
+    return sorted(__all__)

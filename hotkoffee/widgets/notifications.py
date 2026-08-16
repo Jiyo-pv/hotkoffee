@@ -92,15 +92,21 @@ class NotificationsWidget(Component):
 
 
 def notifications(**kwargs) -> NotificationsWidget:
-    """Create a notification bell with a reactive alert panel.
+    """Create a notifications widget.
 
-    Use this for save confirmations, warnings, and other background events that
-    should accumulate in a dropdown panel. Call ``.add()`` to insert a message,
-    ``.dismiss()`` to remove one, or ``.clear()`` to reset the list.
+    Widget:
+        NotificationsWidget (bell icon + dropdown alert list).
+
+    Available methods:
+        add(message, level="info")
+        dismiss(notification_id)
+        clear()
+
+    Accepted levels for add():
+        ``info``, ``success``, ``warning``, ``error``.
 
     Returns:
-        A ``NotificationsWidget`` instance that supports ``.add()``,
-        ``.dismiss()``, and ``.clear()``.
+        NotificationsWidget: Registered notifications component.
 
     Example:
         bell = hk.notifications()

@@ -31,13 +31,19 @@ class TitleWidget(Component):
         return f'<div id="{self.id}" class="hk-widget hk-title hk-root-title">{content}</div>'
 
 def title(value: Any = "", **kwargs) -> TitleWidget:
-    """Set the application title shown at the top of the dashboard.
+    """Create or replace the root title widget.
 
-    Calling ``hk.title(...)`` again replaces the previous title.
+    Widget:
+        TitleWidget (single page title at the top of the app).
 
-    Args:
-        value: Title text or a reactive value that should be rendered.
-        **kwargs: Additional component options.
+    Behavior:
+        Calling ``hk.title(...)`` again replaces the previous app title.
+
+    Accepted values:
+        value may be plain text, a ``State``, or a callable.
+
+    Returns:
+        TitleWidget: The active title component.
 
     Example:
         hk.title("Sales Dashboard")

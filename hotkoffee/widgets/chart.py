@@ -92,22 +92,24 @@ class ChartWidget(Component):
         get_app().broadcast_update(self.get_update_payload())
 
 def chart(value: Any = None, type: str = "line", **kwargs) -> ChartWidget:
-    """Create a chart widget backed by the browser's Chart.js rendering.
+    """Create a chart widget.
 
-    Charts are useful for telemetry, summaries, and any dashboard metric that
-    changes over time. The data can come from a list, dict, pandas DataFrame, or
-    a reactive ``State`` holding one of those values.
+    Widget:
+        ChartWidget (Chart.js-backed visualization).
 
-    Args:
-        value: Data source for the chart. Accepts a list, dict, DataFrame, or a
-            reactive ``State`` containing one of those values.
-        type: Chart type, such as ``"line"``, ``"bar"``, ``"doughnut"``, or
-            ``"pie"``.
-        **kwargs: Additional options such as ``title``, ``color``, or other
-            component metadata.
+    Accepted values:
+        value may be a list/tuple, dict payload, pandas DataFrame, or ``State``.
+
+    Accepted chart types:
+        ``line``, ``bar``, ``doughnut``, ``pie`` (and other Chart.js types).
+
+    Common options:
+        type: Chart type string.
+        title: Dataset title/label.
+        color: Primary color for line/bar rendering.
 
     Returns:
-        A ``ChartWidget`` instance.
+        ChartWidget: Registered chart component.
 
     Example:
         sales = hk.state([10, 25, 30, 45])

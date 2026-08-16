@@ -36,20 +36,24 @@ class TextWidget(Component):
         return f'<div id="{self.id}" class="hk-widget hk-text">{content}</div>'
 
 def text(*args: Any, **kwargs) -> TextWidget:
-    """
-    Displays text, reactive state variables, or HTML snippets in a formatted widget.
+    """Create a text widget.
 
-    Args:
-        *args: Text strings, reactive hk.state() variables, or callables.
-            Multiple positional arguments are joined with spaces (like print()).
-        **kwargs: Optional styling or component arguments (e.g. raw=True).
+    Widget:
+        TextWidget (static or reactive text block).
+
+    Accepted values:
+        *args may include strings, numbers, ``State`` values, callables, or a
+        mix of those values. Multiple args are joined with spaces.
+
+    Common options:
+        raw: If True, render value as HTML; if False, escape as plain text.
 
     Returns:
         TextWidget: Registered text component instance.
 
     Example:
         hk.text("Current Count:", count_state)
-        hk.text("Hello World!")
+        hk.text("<b>Hello</b>", raw=True)
     """
     if len(args) == 1:
         val = args[0]

@@ -11,17 +11,19 @@ class PrintButtonWidget(Component):
         return f'<button id="{self.id}" class="hk-widget hk-button hk-print-btn">{label}</button>'
 
 def print_button(label: Any = "🖨️ Print Page", **kwargs) -> PrintButtonWidget:
-    """Create a button that triggers the browser's print dialog.
+    """Create a print button widget.
 
-    This is helpful for dashboards and reports where users want a quick way to
-    print the current page or a report view.
+    Widget:
+        PrintButtonWidget (opens browser print dialog).
 
-    Args:
-        label: Button label text shown to the user.
-        **kwargs: Extra component arguments.
+    Accepted values:
+        label may be plain text or reactive text.
+
+    Common options:
+        label: Text shown on the button.
 
     Returns:
-        A ``PrintButtonWidget`` instance.
+        PrintButtonWidget: Registered print-action component.
 
     Example:
         hk.print_button("Print report")

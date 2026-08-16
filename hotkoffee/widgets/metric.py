@@ -49,18 +49,20 @@ class MetricCardWidget(Component):
 
 
 def metric(title: Any = "Metric", value: Any = 0, **kwargs) -> MetricCardWidget:
-    """Create a metric card for a dashboard KPI.
+    """Create a metric widget.
 
-    Use this for quick visual summaries such as current temperature, CPU usage,
-    number of items, or other high-value metrics.
+    Widget:
+        MetricCardWidget (KPI/summary card).
 
-    Args:
-        title: The metric label shown above the value.
-        value: The metric value, usually a reactive State.
-        **kwargs: Additional component arguments.
+    Accepted values:
+        title and value may be raw values, ``State`` values, or callables.
+
+    Common options:
+        title: Label shown above the metric value.
+        value: Main value shown in large text.
 
     Returns:
-        A ``MetricCardWidget`` instance.
+        MetricCardWidget: Registered metric card component.
 
     Example:
         temp = hk.state(68)

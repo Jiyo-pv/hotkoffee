@@ -3,16 +3,18 @@ import uuid
 from typing import Any
 
 def toast(message: Any, type: str = "info", duration: int = 4000) -> None:
-    """Display a transient toast notification in the browser.
+    """Emit a toast notification action.
 
-    Use this for quick user feedback after actions such as saving data, sending a
-    request, or reporting an error. The toast automatically disappears after the
-    configured duration.
+    Function type:
+        Action helper (not a persistent widget object).
 
-    Args:
-        message: Message content to display.
-        type: Toast variant: ``info``, ``success``, ``warning``, or ``error``.
-        duration: Duration in milliseconds before the toast is dismissed.
+    Accepted options:
+        message: Text content shown in the toast.
+        type: ``info``, ``success``, ``warning``, or ``error``.
+        duration: Milliseconds before auto-dismiss.
+
+    Returns:
+        None. Sends a browser update payload immediately.
 
     Example:
         hk.toast("Saved successfully", type="success", duration=2500)

@@ -54,19 +54,21 @@ class StatusCardWidget(Component):
 
 
 def status(title: Any = "Status", value: Any = True, **kwargs) -> StatusCardWidget:
-    """Create a dashboard status card.
+    """Create a status widget.
 
-    This is commonly used to display whether a service is online, a sensor is
-    healthy, or an operation completed successfully.
+    Widget:
+        StatusCardWidget (Active/Inactive indicator card).
 
-    Args:
-        title: The status label displayed above the indicator.
-        value: Boolean-like value controlling whether the card is Active or
-            Inactive.
-        **kwargs: Additional component arguments.
+    Accepted values:
+        title may be raw/``State``/callable.
+        value is treated as boolean-like (truthy => Active, falsy => Inactive).
+
+    Common options:
+        title: Label shown above the status text.
+        value: State or raw value that drives card status.
 
     Returns:
-        A ``StatusCardWidget`` instance.
+        StatusCardWidget: Registered status card component.
 
     Example:
         online = hk.state(True)

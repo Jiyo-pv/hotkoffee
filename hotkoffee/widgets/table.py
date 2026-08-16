@@ -242,18 +242,23 @@ def table(
     save_path: str = "table_export.csv",
     **kwargs
 ) -> TableWidget:
-    """Create a live editable table widget.
+    """Create a table widget.
 
-    Args:
-        dataframe_or_list: Initial data as a DataFrame, list of dicts, or None.
-        editable: If True, enable inline editing and row controls.
-        max_rows: Optional maximum number of rows retained by the table.
-        exportable: If True, include a CSV export button.
-        save_path: Default filename for exported CSV output.
-        **kwargs: Extra component arguments.
+    Widget:
+        TableWidget (editable dashboard data table).
+
+    Accepted values:
+        dataframe_or_list may be a pandas DataFrame, list of dicts/lists,
+        single dict, or ``State`` containing one of those.
+
+    Common options:
+        editable: Enable inline cell editing and row actions.
+        max_rows: Keep only the newest N rows when appending.
+        exportable: Show CSV export button.
+        save_path: Default CSV output path for export.
 
     Returns:
-        A TableWidget instance.
+        TableWidget: Registered table component.
 
     Example:
         hk.table(data, editable=True, exportable=True, save_path="inventory.csv")

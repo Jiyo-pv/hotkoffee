@@ -39,14 +39,20 @@ class ImageWidget(Component):
         return f'<img id="{self.id}" class="hk-widget hk-image" src="{src}" alt="{alt}" />'
 
 def image(value: Any = "", **kwargs) -> ImageWidget:
-    """Create an image widget from a URL, file path, or data URI.
+    """Create an image widget.
 
-    Args:
-        value: Image source or reactive state containing the source.
-        **kwargs: Additional component arguments such as ``alt`` text.
+    Widget:
+        ImageWidget (renders an ``<img>`` element).
+
+    Accepted values:
+        value may be an HTTP/HTTPS URL, local file path, data URI, or ``State``.
+        Local files are converted to base64 data URIs automatically.
+
+    Common options:
+        alt: Alternate text for accessibility.
 
     Returns:
-        An ``ImageWidget`` instance.
+        ImageWidget: Registered image component.
 
     Example:
         hk.image("https://example.com/logo.png", alt="Brand logo")
