@@ -17,6 +17,7 @@ from hotkoffee.core.config import set_config
 from hotkoffee.core.background import run_background
 from hotkoffee.core.component import Component
 from hotkoffee.core.app import get_app
+from hotkoffee.core.rolling import push, RollingState
 
 from hotkoffee.widgets.text import text
 from hotkoffee.widgets.title import title
@@ -25,6 +26,8 @@ from hotkoffee.widgets.table import table
 from hotkoffee.widgets.button import button
 from hotkoffee.widgets.input import input
 from hotkoffee.widgets.image import image
+from hotkoffee.widgets.metric import metric
+from hotkoffee.widgets.status import status
 from hotkoffee.widgets.print_btn import print_button
 
 from hotkoffee.layout.containers import column, row, grid, card
@@ -38,6 +41,8 @@ from hotkoffee.renderers.web.server import run
 __all__ = [
     "state",
     "State",
+    "push",
+    "RollingState",
     "set_config",
     "run_background",
     "Component",
@@ -49,6 +54,8 @@ __all__ = [
     "button",
     "input",
     "image",
+    "metric",
+    "status",
     "print_button",
     "column",
     "row",

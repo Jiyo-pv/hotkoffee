@@ -7,13 +7,20 @@ from hotkoffee.core.state import State
 
 
 class NotificationsWidget(Component):
-    """Bell-icon widget with unread badge and dropdown panel, backed by reactive state."""
+    """Bell-style notification panel for dashboard alerts and messages."""
 
     def __init__(self, **kwargs):
+        """Create a notifications widget bound to a reactive message list."""
         self._items: State = State([])
         super().__init__(self._items, register=True, **kwargs)
 
     def add(self, message: Any, level: str = "info") -> None:
+        """Add a notification to the panel.
+
+        Args:
+            message: Message text to display.
+            level: Notification severity: info, success, warning, or error.
+        """
         entry: Dict[str, Any] = {
             "id": f"hk_notif_{uuid.uuid4().hex[:8]}",
             "message": str(message),
@@ -23,12 +30,15 @@ class NotificationsWidget(Component):
         self._items.value = [entry] + list(self._items.value)
 
     def dismiss(self, notif_id: str) -> None:
+        """Remove a notification by ID."""
         self._items.value = [n for n in self._items.value if n["id"] != notif_id]
 
     def clear(self) -> None:
+        """Remove all notifications from the panel."""
         self._items.value = []
 
     def handle_event(self, event_type: str, data: Any = None) -> None:
+        """Handle notification actions triggered from the browser."""
         if event_type == "dismiss_notification" and data:
             notif_id = data.get("id")
             if notif_id:
@@ -37,6 +47,7 @@ class NotificationsWidget(Component):
             self.clear()
 
     def render_html(self) -> str:
+        """Render the notification bell and dropdown panel."""
         items: List[Dict[str, Any]] = list(self._items.value)
         count = len(items)
         badge_html = f'<span class="hk-notif-badge">{count if count < 100 else "99+"}</span>' if count else ""
@@ -76,5 +87,9 @@ class NotificationsWidget(Component):
 
 
 def notifications(**kwargs) -> NotificationsWidget:
-    """Renders a bell-icon notifications widget. Call .add() on it from anywhere."""
+    """Create a notification bell with a reactive alert panel.
+
+    Returns:
+        A NotificationsWidget instance that supports .add(), .dismiss(), and .clear().
+    """
     return NotificationsWidget(**kwargs)

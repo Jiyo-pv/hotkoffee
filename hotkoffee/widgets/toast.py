@@ -3,10 +3,12 @@ import uuid
 from typing import Any
 
 def toast(message: Any, type: str = "info", duration: int = 4000) -> None:
-    """
-    Shows a transient toast message in the browser, independent of the
-    normal layout tree. Call it from anywhere — a button callback, a
-    background thread, a table event — and it appears immediately.
+    """Display a transient toast notification in the browser.
+
+    Args:
+        message: Message content to display.
+        type: Toast variant: info, success, warning, or error.
+        duration: Duration in milliseconds before the toast is dismissed.
     """
     from hotkoffee.core.app import get_app
 

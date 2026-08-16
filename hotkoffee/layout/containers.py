@@ -4,7 +4,7 @@ from hotkoffee.core.component import Component
 from hotkoffee.core.state import State
 
 def _title_value(value: Any) -> str:
-    """Resolves a container title from raw, State, callable, or None values."""
+    """Resolve a container title from a value, state, or callable."""
     if value is None:
         return ""
     if isinstance(value, State):
@@ -14,91 +14,99 @@ def _title_value(value: Any) -> str:
     return str(value)
 
 def _container_title_html(title: Any) -> str:
-    """Renders optional container title HTML."""
+    """Return a safe HTML title block for a container, if present."""
     title_text = _title_value(title)
     if not title_text:
         return ""
     return f'<div class="hk-title">{html.escape(title_text)}</div>'
 
 class ColumnContainer(Component):
-    """Vertical flexbox layout container."""
+    """Vertical layout container for stacking widgets in a column."""
+
     def render_html(self) -> str:
-        """Renders child widgets stacked vertically."""
+        """Render child widgets stacked vertically."""
         title_html = _container_title_html(self.raw_value)
         children_html = "\n".join([child.render_html() for child in self.children])
         return f'<div id="{self.id}" class="hk-widget hk-column">{title_html}{children_html}</div>'
 
 class RowContainer(Component):
-    """Horizontal flexbox layout container."""
+    """Horizontal layout container for arranging widgets side by side."""
+
     def render_html(self) -> str:
-        """Renders child widgets in a horizontal row."""
+        """Render child widgets in a horizontal row."""
         children_html = "\n".join([child.render_html() for child in self.children])
         return f'<div id="{self.id}" class="hk-widget hk-row">{children_html}</div>'
 
 class GridContainer(Component):
-    """CSS Grid layout container."""
+    """CSS grid container for dashboard-style panel layouts."""
+
     def __init__(self, value: Any = None, columns: int = 2, **kwargs):
-        """Creates a grid container with the requested number of columns."""
+        """Create a grid container.
+
+        Args:
+            value: Optional title value shown above the grid.
+            columns: Number of columns in the grid.
+            **kwargs: Extra component arguments.
+        """
         self.columns = columns
         super().__init__(value, **kwargs)
 
     def render_html(self) -> str:
-        """Renders child widgets in a CSS grid."""
+        """Render the grid and its child widgets."""
         title_html = _container_title_html(self.raw_value)
         children_html = "\n".join([child.render_html() for child in self.children])
         return f'<div id="{self.id}" class="hk-widget hk-grid" style="grid-template-columns: repeat({self.columns}, 1fr);">{title_html}{children_html}</div>'
 
 class CardContainer(Component):
-    """Styled dark-surface card container."""
+    """Card wrapper for grouping dashboard widgets."""
+
     def render_html(self) -> str:
-        """Renders child widgets inside a card surface."""
+        """Render the card and its child widgets."""
         title_html = _container_title_html(self.raw_value)
         children_html = "\n".join([child.render_html() for child in self.children])
         return f'<div id="{self.id}" class="hk-widget hk-card">{title_html}{children_html}</div>'
 
 def column(title: Any = None, **kwargs) -> ColumnContainer:
-    """
-    Context manager for stacking widgets vertically.
+    """Create a vertical layout container.
 
-    Example:
-        with hk.column("Controls"):
-            hk.text("First item")
-            hk.text("Second item")
+    Args:
+        title: Optional label shown above the column.
+        **kwargs: Extra component arguments.
+
+    Returns:
+        A ColumnContainer instance.
     """
     return ColumnContainer(title, **kwargs)
 
 def row(**kwargs) -> RowContainer:
-    """
-    Context manager for arranging widgets horizontally in a flex row.
+    """Create a horizontal layout container.
 
-    Example:
-        with hk.row():
-            hk.text("Label:")
-            hk.button("Click", on_click=fn)
+    Returns:
+        A RowContainer instance.
     """
     return RowContainer(**kwargs)
 
 def grid(title: Any = None, columns: int = 2, **kwargs) -> GridContainer:
-    """
-    Context manager for arranging widgets in an n-column CSS grid.
+    """Create a CSS grid layout container.
 
     Args:
-        columns (int): Number of grid columns (default 2).
+        title: Optional label shown above the grid.
+        columns: Number of columns in the grid.
+        **kwargs: Extra component arguments.
 
-    Example:
-        with hk.grid("Metrics", columns=3):
-            hk.card()
-            hk.card()
-            hk.card()
+    Returns:
+        A GridContainer instance.
     """
     return GridContainer(title, columns=columns, **kwargs)
 
 def card(title: Any = None, **kwargs) -> CardContainer:
-    """
-    Context manager for wrapping widgets in a dark-surface card container.
+    """Create a card container for grouping dashboard widgets.
 
-    Example:
-        with hk.card("Card Title"):
-            hk.button("Action")
+    Args:
+        title: Optional label shown at the top of the card.
+        **kwargs: Extra component arguments.
+
+    Returns:
+        A CardContainer instance.
     """
     return CardContainer(title, **kwargs)

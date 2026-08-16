@@ -3,15 +3,30 @@ import html
 from hotkoffee.core.component import Component
 
 class ButtonWidget(Component):
-    """Component for interactive buttons with WebSocket click dispatching."""
+    """Clickable dashboard button widget.
+
+    The button renders as an HTML button and executes an optional callback
+    when a browser click event is received.
+    """
 
     def __init__(self, value: Any = "Button", on_click: Optional[Callable] = None, **kwargs):
-        """Creates a button with an optional server-side click callback."""
+        """Create a button with an optional callback.
+
+        Args:
+            value: Label text or reactive state value shown on the button.
+            on_click: Callable invoked when the button is clicked.
+            **kwargs: Extra component options passed to the base component.
+        """
         self.on_click = on_click
         super().__init__(value, **kwargs)
 
     def handle_event(self, event_type: str, data: Any = None) -> None:
-        """Runs the click callback for browser click events."""
+        """Handle browser dispatch events for the button.
+
+        Args:
+            event_type: Event name from the browser, typically "click".
+            data: Optional payload sent with the event.
+        """
         if event_type == "click" and self.on_click:
             try:
                 self.on_click()
@@ -19,21 +34,20 @@ class ButtonWidget(Component):
                 print(f"[HotKoffee Button Error] Exception in click handler: {e}")
 
     def render_html(self) -> str:
-        """Renders the button as browser HTML."""
+        """Render the button as HTML."""
         label = html.escape(str(self.get_current_value()))
         return f'<button id="{self.id}" class="hk-widget hk-button">{label}</button>'
 
 def button(value: Any = "Button", on_click: Optional[Callable] = None, **kwargs) -> ButtonWidget:
-    """
-    Renders an interactive button widget.
+    """Create an interactive button widget.
 
     Args:
-        value: Button label text, or a reactive hk.state() variable for a dynamic label.
-        on_click (Callable, optional): Zero-argument callback executed server-side on click.
-        **kwargs: Additional component keyword arguments.
+        value: Button label text or reactive state for the displayed label.
+        on_click: Zero-argument callable executed on button click.
+        **kwargs: Extra component arguments such as layout placement.
 
     Returns:
-        ButtonWidget: Registered button component instance (auto-added to current layout).
+        A registered ButtonWidget instance.
 
     Example:
         count = hk.state(0)
@@ -42,6 +56,5 @@ def button(value: Any = "Button", on_click: Optional[Callable] = None, **kwargs)
             count.value += 1
 
         hk.button("Increment +1", on_click=increment)
-        hk.button("Reset", on_click=lambda: setattr(count, 'value', 0))
     """
     return ButtonWidget(value, on_click=on_click, **kwargs)

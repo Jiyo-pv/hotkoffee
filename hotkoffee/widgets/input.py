@@ -9,15 +9,30 @@ def _normalize_input_type(input_type: Any) -> str:
     return "color" if normalized == "colour" else normalized
 
 class InputWidget(Component):
-    """Component for two-way bound HTML input elements."""
+    """Text, number, checkbox, or color input bound to a value.
+
+    The widget updates a bound reactive state on input/change events and can
+    optionally call a callback with the new value.
+    """
 
     def __init__(self, value: Any = None, on_change: Optional[Callable[[Any], None]] = None, **kwargs):
-        """Creates an input widget bound to a value or State."""
+        """Create an input bound to a state or initial value.
+
+        Args:
+            value: State or raw value assigned to the input.
+            on_change: Optional callback called with the new value after edit.
+            **kwargs: HTML options such as type, placeholder, and readonly.
+        """
         self.on_change = on_change
         super().__init__(value, **kwargs)
 
     def handle_event(self, event_type: str, data: Any = None) -> None:
-        """Applies browser input events to the bound value and optional callback."""
+        """Apply a browser input event to the bound state.
+
+        Args:
+            event_type: Browser event name, usually "input" or "change".
+            data: Event payload containing the edited value.
+        """
         if event_type in ("input", "change") and data:
             input_type = _normalize_input_type(self.kwargs.get("type", "text"))
             new_val = bool(data.get("checked")) if input_type == "checkbox" else data.get("value", "")
@@ -27,7 +42,7 @@ class InputWidget(Component):
                 self.on_change(new_val)
 
     def render_html(self) -> str:
-        """Renders the input as browser HTML."""
+        """Render the input element as HTML."""
         input_type = html.escape(_normalize_input_type(self.kwargs.get("type", "text")))
         current_val = html.escape(str(self.get_current_value() or ""))
         placeholder = html.escape(self.kwargs.get("placeholder", ""))
@@ -38,34 +53,18 @@ class InputWidget(Component):
         return f'<input id="{self.id}" class="hk-widget hk-input" type="{input_type}" value="{current_val}" placeholder="{placeholder}"{readonly} />'
 
 def input(value: Any = None, on_change: Optional[Callable[[Any], None]] = None, **kwargs) -> InputWidget:
-    """
-    Renders an input with automatic two-way binding to an hk.state() variable.
+    """Create a reactive input widget.
 
     Args:
-        value: Reactive hk.state() variable to bind (recommended), or an initial raw value.
-        on_change (Callable, optional): Callback called with the updated value.
-        type (str, optional): HTML input type, such as "text", "number", "checkbox",
-            "color", or "colour". Checkbox inputs update the state with a bool.
-        placeholder (str, optional): Grey placeholder text shown when the input is empty.
-        readonly (bool, optional): If True, renders a read-only input.
-        **kwargs: Additional component keyword arguments.
+        value: State or initial value for the field.
+        on_change: Optional callback invoked with the new value after editing.
+        **kwargs: Additional HTML/input options such as type, placeholder, readonly.
 
     Returns:
-        InputWidget: Registered input component instance (auto-added to current layout).
-
-    Note:
-        Every text/color input edit immediately updates state.value server-side.
-        Any widget bound to the same state re-renders live.
+        An InputWidget bound to the provided value.
 
     Example:
         name = hk.state("World")
         hk.input(name, placeholder="Enter your name...")
-        hk.text("Hello, ", name, "!")   # updates live as you type
-
-        enabled = hk.state(False)
-        hk.input(enabled, type="checkbox")
-
-        accent = hk.state("#3b82f6")
-        hk.input(accent, type="color")
     """
     return InputWidget(value, on_change=on_change, **kwargs)

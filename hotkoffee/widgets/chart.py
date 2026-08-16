@@ -4,7 +4,7 @@ from hotkoffee.core.component import Component
 from hotkoffee.core.state import State
 
 def _value(val: Any) -> Any:
-    """Resolves raw, State, or callable values for chart options."""
+    """Resolve a state, callable, or raw value for chart options."""
     if isinstance(val, State):
         return val.value
     if callable(val):
@@ -12,15 +12,21 @@ def _value(val: Any) -> Any:
     return val
 
 class ChartWidget(Component):
-    """Component for rendering live-updating Chart.js charts."""
+    """Chart.js-backed widget for live dashboard visualizations."""
 
     def __init__(self, value: Any = None, type: str = "line", **kwargs):
-        """Creates a chart widget of the requested Chart.js type."""
+        """Create a chart widget.
+
+        Args:
+            value: Chart data source such as a list, dict, DataFrame, or State.
+            type: Chart type, such as "line", "bar", "doughnut", or "pie".
+            **kwargs: Extra component and chart options such as title or color.
+        """
         self.chart_type = type
         super().__init__(value, **kwargs)
 
     def _format_chart_data(self) -> Dict[str, Any]:
-        """Normalizes supported chart inputs into Chart.js data."""
+        """Convert the current data source into Chart.js-ready payload data."""
         val = self.get_current_value()
         title = self.kwargs.get("title", "Telemetry")
         color = _value(self.kwargs.get("color", "#3b82f6"))
@@ -35,7 +41,7 @@ class ChartWidget(Component):
         elif isinstance(val, (list, tuple)):
             data = list(val)
             labels = [f"#{i+1:02d}" for i in range(len(data))]
-        elif hasattr(val, "columns"): # pandas DataFrame
+        elif hasattr(val, "columns"):
             try:
                 df = val
                 labels = list(df.index.astype(str))
@@ -58,7 +64,7 @@ class ChartWidget(Component):
         }
 
     def render_html(self) -> str:
-        """Renders the chart canvas and serialized dataset."""
+        """Render the chart canvas and dataset into HTML."""
         chart_data = self._format_chart_data()
         data_json = json.dumps(chart_data).replace("'", "&apos;").replace('"', "&quot;")
         return (
@@ -69,7 +75,7 @@ class ChartWidget(Component):
         )
 
     def get_update_payload(self) -> Dict[str, Any]:
-        """Returns the lightweight chart update payload for the browser."""
+        """Return the chart update payload used for browser patching."""
         formatted = self._format_chart_data()
         return {
             "type": "chart_update",
@@ -81,44 +87,23 @@ class ChartWidget(Component):
         }
 
     def _on_state_changed(self, new_value: Any) -> None:
-        """Broadcasts a chart-specific update when bound state changes."""
+        """Broadcast a chart update when bound state changes."""
         from hotkoffee.core.app import get_app
         get_app().broadcast_update(self.get_update_payload())
 
 def chart(value: Any = None, type: str = "line", **kwargs) -> ChartWidget:
-    """
-    Renders a live-updating Chart.js chart bound to a reactive state variable.
+    """Create a live-updating chart widget.
 
     Args:
-        value: One of:
-            - list of numbers     → auto-labels as #01, #02, ...
-            - dict with 'labels' and 'data' keys  → custom axis labels
-            - pd.DataFrame        → uses index as X-axis, first numeric column as Y
-            - hk.state()          → chart updates automatically whenever state changes
-        type (str): Chart type. One of: 'line', 'bar', 'doughnut', 'pie'. Defaults to 'line'.
-        title (str, optional): Chart title shown in the legend.
+        value: Data source for the chart. Accepts a list, dict, DataFrame, or
+            reactive State containing one of those values.
+        type: Chart type, such as "line", "bar", "doughnut", or "pie".
+        **kwargs: Additional options such as title and color.
 
     Returns:
-        ChartWidget: Registered chart component instance (auto-added to current layout).
-
-    Note:
-        When bound to an hk.state(), chart updates are sent as lightweight WebSocket
-        'chart_update' messages that patch Chart.js datasets in-place without
-        destroying or rebuilding the canvas (no flicker, no animation reset).
+        A ChartWidget instance.
 
     Example:
-        # Static chart
         hk.chart([10, 25, 30, 45], type="bar", title="Monthly Sales")
-
-        # Live streaming chart
-        history = hk.state([20.0, 21.5, 22.3])
-
-        def sensor_loop():
-            while True:
-                time.sleep(1)
-                history.value = history.value[-19:] + [read_sensor()]
-
-        hk.chart(history, type="line", title="Live Temperature (°C)")
-        hk.run_background(sensor_loop)
     """
     return ChartWidget(value, type=type, **kwargs)

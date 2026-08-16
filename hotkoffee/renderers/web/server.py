@@ -15,7 +15,16 @@ from hotkoffee.core.app import get_app
 STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
 
 def find_free_port(host: str = "127.0.0.1", start_port: int = 8000, max_attempts: int = 10) -> int:
-    """Finds the first available free port starting from start_port."""
+    """Return the first available port starting from the requested base port.
+
+    Args:
+        host: Interface to test for binding.
+        start_port: First port to attempt.
+        max_attempts: Number of ports to scan.
+
+    Returns:
+        The first free port found, otherwise the requested start port.
+    """
     for port in range(start_port, start_port + max_attempts):
         try:
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
@@ -26,14 +35,23 @@ def find_free_port(host: str = "127.0.0.1", start_port: int = 8000, max_attempts
     return start_port
 
 def create_fastapi_app() -> FastAPI:
-    """Creates the FastAPI app, static routes, and WebSocket event bridge."""
+    """Create the FastAPI app, static asset mount, and WebSocket bridge.
+
+    Returns:
+        A configured FastAPI application serving the dashboard shell and client
+        updates.
+    """
     app = FastAPI(title="HotKoffee Web Server")
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
     active_websockets: Set[WebSocket] = set()
 
     async def broadcast_payload(payload: dict):
-        """Sends a serialized update payload to every connected WebSocket."""
+        """Send a serialized payload to every connected browser client.
+
+        Args:
+            payload: JSON-serializable update payload.
+        """
         if not active_websockets:
             return
         msg_str = json.dumps(payload)
@@ -47,7 +65,11 @@ def create_fastapi_app() -> FastAPI:
             active_websockets.difference_update(disconnected)
 
     def on_app_update(payload: dict):
-        """Schedules a broadcast when the Application reports an update."""
+        """Schedule a browser update when the app emits a component update.
+
+        Args:
+            payload: Update payload returned by a component.
+        """
         try:
             try:
                 loop = asyncio.get_running_loop()
@@ -67,7 +89,7 @@ def create_fastapi_app() -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     async def index():
-        """Serves the app shell with the current HotKoffee body rendered into it."""
+        """Serve the HTML shell with the rendered HotKoffee dashboard body."""
         get_app().loop = asyncio.get_running_loop()
         index_path = os.path.join(STATIC_DIR, "index.html")
         with open(index_path, "r", encoding="utf-8") as f:
@@ -79,7 +101,7 @@ def create_fastapi_app() -> FastAPI:
 
     @app.websocket("/ws")
     async def websocket_endpoint(websocket: WebSocket):
-        """Receives browser events and dispatches them to registered components."""
+        """Handle browser event messages for widget interaction."""
         await websocket.accept()
         active_websockets.add(websocket)
         get_app().loop = asyncio.get_running_loop()

@@ -3,7 +3,7 @@ import hotkoffee as hk
 from hotkoffee.core.config import DEFAULT_THEME, darken_hex
 
 def build_theme_builder() -> None:
-    """Builds the built-in interactive theme configuration app."""
+    """Build the interactive theme configuration dashboard."""
     hk.get_app().reset()
     hk.title("Theme Builder")
 
@@ -20,7 +20,7 @@ def build_theme_builder() -> None:
     style_tag = hk.state("")
 
     def update_generated_config() -> None:
-        """Refreshes generated config text and live style preview."""
+        """Refresh the generated config text and inline preview styles."""
         parts = [
             f"table:{table_color.value}",
             f"text:{text_color.value}",
@@ -46,28 +46,28 @@ def build_theme_builder() -> None:
         )
 
     def update_button(value):
-        """Updates the button color and derived hover color if needed."""
+        """Update the button color and derived hover color if needed."""
         button_color.value = value
         if not button_hover_manual.value:
             button_hover.value = darken_hex(value)
         update_generated_config()
 
     def update_button_hover(value):
-        """Updates the manually selected button hover color."""
+        """Update the manually selected hover color and preview."""
         button_hover_manual.value = True
         button_hover.value = value
         update_generated_config()
 
     def update_state(state_obj):
-        """Builds an on_change callback for a color state."""
+        """Bind a color input to a reactive state object."""
         def _update(value):
-            """Stores the input value and refreshes generated config."""
+            """Store the new value and refresh the preview."""
             state_obj.value = value
             update_generated_config()
         return _update
 
     def update_rounded(value):
-        """Updates the rounded-corners option from a checkbox value."""
+        """Toggle rounded corners in the theme preview."""
         rounded.value = bool(value)
         update_generated_config()
 

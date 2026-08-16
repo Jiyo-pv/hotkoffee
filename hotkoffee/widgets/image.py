@@ -6,14 +6,13 @@ import os
 from hotkoffee.core.component import Component
 
 class ImageWidget(Component):
-    """Component for displaying images from URLs, local paths, or base64 streams."""
+    """Image widget for URLs, local files, and base64 data sources."""
 
     def _resolve_src(self, value: str) -> str:
-        """Resolves a raw image value into a browser-usable src attribute.
+        """Resolve a value into a browser-safe image source string.
 
-        URLs and data URIs pass through unchanged. Local file paths that
-        exist on disk are read and inlined as base64 data URIs, since the
-        server has no route that can serve arbitrary local files directly.
+        URLs and data URIs pass through unchanged. Local filesystem paths are
+        converted to base64 data URIs so they can be displayed directly.
         """
         if not value:
             return ""
@@ -28,25 +27,20 @@ class ImageWidget(Component):
         return value
 
     def render_html(self) -> str:
-        """Renders the image as an HTML img element."""
+        """Render the image element as HTML."""
         raw_value = str(self.get_current_value() or "")
         src = html.escape(self._resolve_src(raw_value))
         alt = html.escape(self.kwargs.get("alt", "Image"))
         return f'<img id="{self.id}" class="hk-widget hk-image" src="{src}" alt="{alt}" />'
 
 def image(value: Any = "", **kwargs) -> ImageWidget:
-    """
-    Renders an image from a URL, local path, or base64 data URI.
+    """Create an image widget from a URL, file path, or data URI.
 
     Args:
-        value: Image source URL, file path, or reactive state variable.
-        alt (str, optional): Alt text description for accessibility.
-        **kwargs: Additional component keyword arguments.
+        value: Image source or reactive state containing the source.
+        **kwargs: Additional component arguments such as alt text.
 
     Returns:
-        ImageWidget: Registered image component instance.
-
-    Example:
-        hk.image("https://example.com/logo.png", alt="Logo")
+        An ImageWidget instance.
     """
     return ImageWidget(value, **kwargs)

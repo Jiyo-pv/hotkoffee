@@ -13,7 +13,7 @@ Under the hood, hotkoffee is powered by FastAPI and WebSockets, giving you real-
 ## Features
 
 - **Reactive state** — `hk.state()` wraps any value; updating `.value` automatically re-renders everything bound to it.
-- **Widgets** — text, title, button, input, image, chart, table, print button, toast, and notifications.
+- **Widgets** — text, title, button, input, image, chart, table, metric, status, print button, toast, and notifications.
 - **Layouts** — `column`, `row`, `grid`, and `card` containers for structuring your UI.
 - **Auto-schema tables** — tables can start with zero columns and automatically detect and extend their schema as new fields stream in.
 - **CSV support** — read and save CSV data directly with `read_csv` / `save_csv`.
@@ -21,6 +21,7 @@ Under the hood, hotkoffee is powered by FastAPI and WebSockets, giving you real-
 - **Background workers** — run long-lived or polling tasks with `run_background` without blocking the UI.
 - **Theming** — customize colors and border radius via `set_config`.
 - **Desktop mode** — run the same app as a native desktop window using `pywebview`, no browser required.
+- **Ready-made examples** — includes live weather, MQTT telemetry, CSV editing, and theme builder demos.
 
 ---
 
@@ -121,6 +122,14 @@ hk.run_background(sensor_worker)
 hk.run(open_browser=False)
 ```
 
+### Live weather dashboard
+
+A more advanced example is included in the project: a fully built weather-monitoring dashboard with reactive metrics, status cards, charts, live data simulation, notifications, image content, and exportable tables.
+
+```bash
+py examples/live_weather_dashboard.py
+```
+
 ### Desktop mode
 
 Run the exact same app as a native desktop window instead of a browser tab:
@@ -129,7 +138,7 @@ Run the exact same app as a native desktop window instead of a browser tab:
 hk.run(desktop=True)
 ```
 
-More runnable examples are available in the [`examples/`](./examples) directory, including a CSV editor, an MQTT dashboard, and a theme builder demo.
+More runnable examples are available in the [`examples/`](./examples) directory, including a live weather dashboard, CSV editor, MQTT dashboard, and theme builder demo.
 
 ---
 ### Toasts and notifications
@@ -171,6 +180,8 @@ Configurable keys include `table`, `text`, `chart`, `button`, `input`, and `body
 | `hk.input(state, placeholder=...)` | Renders a text input bound to state |
 | `hk.image(...)` | Renders an image |
 | `hk.chart(...)` | Renders a chart |
+| `hk.metric(title, value)` | Renders a metric summary card for key values |
+| `hk.status(title, value)` | Renders a live status card based on a boolean-like value |
 | `hk.table(...)` | Renders a data table with optional auto-schema and editing |
 | `hk.print_button(...)` | Renders a button that triggers printing |
 | `hk.toast(message, type=..., duration=...)` | Shows a transient toast notification (`info`/`success`/`warning`/`error`) |
@@ -211,14 +222,16 @@ pytest
 
 ```
 hotkoffee/
-├── core/          # State management, config, background tasks, app/component core
-├── widgets/        # UI widgets (text, button, input, chart, table, etc.)
-├── layout/          # Layout containers (row, column, grid, card, break)
-├── data/            # CSV read/write utilities
-├── renderers/       # Web (FastAPI/WebSocket) and desktop rendering backends
-└── theme_builder.py  # Theme/config helpers
+├── core/             # State management, config, background tasks, app/component core
+├── widgets/          # UI widgets (text, button, input, chart, table, metric, status, etc.)
+├── layout/           # Layout containers (row, column, grid, card, break)
+├── data/             # CSV read/write utilities
+├── renderers/        # Web (FastAPI/WebSocket) and desktop rendering backends
+├── __init__.py       # Public package exports
+├── theme_builder.py  # Theme/config helpers
+└── ...
 
-examples/            # Runnable example apps
+examples/            # Runnable example apps including live weather, MQTT, CSV editor
 tests/               # Test suite
 ```
 

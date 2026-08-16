@@ -5,15 +5,13 @@ from hotkoffee.core.component import Component
 from hotkoffee.core.state import State
 
 class TableWidget(Component):
-    """
-    Live data table widget with auto-schema detection, inline editing, CSV export, and row capping.
+    """Editable data table for dashboard-style data views.
 
-    Attributes:
-        editable (bool): Whether cells can be edited inline in the browser.
-        max_rows (int | None): Maximum number of rows before oldest are dropped on append.
-        exportable (bool): Whether a '💾 Save CSV' button appears in the toolbar.
-        save_path (str): Suggested filename for browser CSV export.
+    The widget accepts DataFrames, lists, or dictionaries and can expand schema
+    automatically as rows are appended. It also supports browser-side edits and
+    CSV export.
     """
+
     def __init__(
         self,
         value: Any = None,
@@ -23,7 +21,16 @@ class TableWidget(Component):
         save_path: str = "table_export.csv",
         **kwargs
     ):
-        """Creates a table widget backed by a DataFrame-compatible value."""
+        """Create a table widget.
+
+        Args:
+            value: Table data source such as a DataFrame, list of dicts, or State.
+            editable: If True, allow inline editing and row actions.
+            max_rows: Optional cap on the number of rows retained.
+            exportable: If True, include a CSV export button in the toolbar.
+            save_path: Default file name used for CSV export.
+            **kwargs: Extra component arguments.
+        """
         self.editable = editable
         self.max_rows = max_rows
         self.exportable = exportable
@@ -34,26 +41,11 @@ class TableWidget(Component):
 
     @property
     def df(self) -> pd.DataFrame:
-        """
-        The current table contents as a pandas DataFrame (read-only snapshot).
-
-        Example:
-            tbl = hk.table(max_rows=100)
-
-            # Read the live data at any point
-            print(tbl.df.describe())
-            print(tbl.df.tail(5))
-
-            # Save a snapshot manually
-            tbl.df.to_csv("snapshot.csv", index=False)
-
-            # Feed into a chart
-            avg = tbl.df["temp"].mean()
-        """
+        """Return the current table contents as a pandas DataFrame."""
         return self._get_dataframe()
 
     def _get_dataframe(self) -> pd.DataFrame:
-        """Internal: normalises raw_value to a DataFrame. Use .df property instead."""
+        """Normalize the current value into a DataFrame for table operations."""
         val = self.get_current_value()
         if isinstance(val, pd.DataFrame):
             return val
@@ -70,7 +62,7 @@ class TableWidget(Component):
         return pd.DataFrame()
 
     def _infer_column_type(self, df: pd.DataFrame, col_name: str) -> type:
-        """Returns the first non-empty value type seen for a column."""
+        """Infer the likely data type for a column from its contents."""
         if col_name in self._col_types:
             return self._col_types[col_name]
         if col_name in df.columns:
@@ -82,31 +74,19 @@ class TableWidget(Component):
         return str
 
     def _update_col_types(self, df: pd.DataFrame) -> None:
-        """Refreshes cached column types from the provided DataFrame."""
+        """Refresh the cached type lookup for each DataFrame column."""
         for col in df.columns:
             self._infer_column_type(df, col)
 
     def append(self, row: Any) -> None:
-        """
-        Appends a new row to the table with auto-schema detection, column extension, and max_rows capping.
+        """Append a row to the table and update the live view.
 
         Args:
-            row: One of:
-                - dict  → keys become/extend columns; missing keys filled with None.
-                - list/tuple → appended positionally to existing columns.
-                - scalar → appended to a single 'Value' column.
-
-        Behaviour:
-            - If the table has no columns yet (auto-detect mode), columns are derived
-              from the first dict's keys in insertion order.
-            - If a dict contains a key not yet in the schema, a new column is added and
-              all previous rows are backfilled with None for that column.
-            - If max_rows is set, the oldest rows are dropped to stay within the limit.
+            row: A dict, list/tuple, or scalar value.
 
         Example:
             tbl = hk.table(max_rows=50)
             tbl.append({"sensor": "A", "temp": 22.4})
-            tbl.append({"sensor": "B", "temp": 23.1, "humidity": 45.0})  # adds 'humidity' column
         """
         df = self._get_dataframe().copy()
 
@@ -147,17 +127,12 @@ class TableWidget(Component):
             self._on_state_changed(new_df)
 
     def handle_event(self, event_type: str, data: Any = None) -> None:
-        """
-        Dispatches browser-originated table events.
+        """Handle browser-driven edits and controls for the table.
 
         Args:
-            event_type: One of:
-                - 'cell_edit'  — user edited a cell inline; data={'row': int, 'col': int, 'value': str}.
-                - 'add_row'    — user clicked '+ Add Row' toolbar button.
-                - 'delete_row' — user removed a row; data={'row': int} deletes that row,
-                                 while no row keeps the old behaviour of deleting the last row.
-                - 'save_csv'   — programmatic server-side CSV save; data={'path': str}.
-            data (dict, optional): Payload from the browser event.
+            event_type: Event name such as "cell_edit", "add_row", "delete_row",
+                or "save_csv".
+            data: Payload containing row, column, or file information.
         """
         df = self._get_dataframe().copy()
 
@@ -218,14 +193,14 @@ class TableWidget(Component):
             save_csv(df, path)
 
     def render_html(self) -> str:
-        """Renders the table, optional edit controls, and toolbar as browser HTML."""
+        """Render the table as HTML with optional toolbar actions."""
         df = self._get_dataframe()
         editable_attr = 'contenteditable="true"' if self.editable else ''
 
         headers_html = "".join([f"<th>{html.escape(str(col))}</th>" for col in df.columns])
         if self.editable:
             headers_html += '<th class="hk-table-actions-header" aria-label="Row actions"></th>'
-        
+
         rows_html_list = []
         for idx, row in df.iterrows():
             cells = "".join([f'<td {editable_attr}>{" " if pd.isna(val) or val is None else html.escape(str(val))}</td>' for val in row])
@@ -267,19 +242,21 @@ def table(
     save_path: str = "table_export.csv",
     **kwargs
 ) -> TableWidget:
-    """
-    Renders a data table with auto-schema detection, inline editing, export to CSV, and row capping.
+    """Create a live editable table widget.
 
     Args:
-        dataframe_or_list: Initial DataFrame, list of dicts, or None for auto-detect schema mode.
-        editable (bool): Whether table cells are editable inline (default True).
-        max_rows (int, optional): Maximum row cap before dropping oldest rows during appends.
-        exportable (bool): If True, adds a 'Save CSV' button to the table toolbar.
-        save_path (str): Suggested filename for browser CSV export, and fallback path
-            for programmatic handle_event("save_csv") calls.
+        dataframe_or_list: Initial data as a DataFrame, list of dicts, or None.
+        editable: If True, enable inline editing and row controls.
+        max_rows: Optional maximum number of rows retained by the table.
+        exportable: If True, include a CSV export button.
+        save_path: Default filename for exported CSV output.
+        **kwargs: Extra component arguments.
+
+    Returns:
+        A TableWidget instance.
 
     Example:
-        hk.table(df, editable=True, exportable=True, save_path="inventory.csv")
+        hk.table(data, editable=True, exportable=True, save_path="inventory.csv")
     """
     return TableWidget(
         dataframe_or_list,

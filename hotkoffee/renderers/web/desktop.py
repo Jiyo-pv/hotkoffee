@@ -4,7 +4,16 @@ import uvicorn
 from hotkoffee.core.app import get_app
 
 def run_desktop(host: str = "127.0.0.1", port: int = 8000, title: str = "HotKoffee Dashboard"):
-    """Runs FastAPI server in background thread and launches pywebview window."""
+    """Launch the current dashboard in a native desktop window.
+
+    Args:
+        host: Host interface used by the FastAPI server.
+        port: Port used by the local dashboard server.
+        title: Window title displayed by pywebview.
+
+    Raises:
+        ImportError: If pywebview is not installed.
+    """
     try:
         import webview
     except ImportError:
@@ -19,7 +28,6 @@ def run_desktop(host: str = "127.0.0.1", port: int = 8000, title: str = "HotKoff
     server_thread = threading.Thread(target=server.run, daemon=True)
     server_thread.start()
 
-    # Wait for server to bind
     time.sleep(0.5)
 
     url = f"http://{host}:{port}"
