@@ -107,19 +107,31 @@
 }
 
 .hk-notifications {
-  position: relative;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
   display: inline-flex;
 }
-
 .hk-notif-bell {
   position: relative;
-  background: none;
-  border: none;
-  font-size: 1.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--hk-radius, var(--radius-widget));
   cursor: pointer;
-  padding: 6px;
+  padding: 8px;
+  color: var(--text-secondary);
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.hk-notif-bell:hover {
   color: var(--text-primary);
-  line-height: 1;
+  border-color: var(--border-focus);
+  background-color: var(--surface-hover);
 }
 
 .hk-notif-badge {
