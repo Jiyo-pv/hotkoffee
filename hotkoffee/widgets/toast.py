@@ -5,10 +5,17 @@ from typing import Any
 def toast(message: Any, type: str = "info", duration: int = 4000) -> None:
     """Display a transient toast notification in the browser.
 
+    Use this for quick user feedback after actions such as saving data, sending a
+    request, or reporting an error. The toast automatically disappears after the
+    configured duration.
+
     Args:
         message: Message content to display.
-        type: Toast variant: info, success, warning, or error.
+        type: Toast variant: ``info``, ``success``, ``warning``, or ``error``.
         duration: Duration in milliseconds before the toast is dismissed.
+
+    Example:
+        hk.toast("Saved successfully", type="success", duration=2500)
     """
     from hotkoffee.core.app import get_app
 

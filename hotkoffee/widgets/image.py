@@ -6,7 +6,12 @@ import os
 from hotkoffee.core.component import Component
 
 class ImageWidget(Component):
-    """Image widget for URLs, local files, and base64 data sources."""
+    """Image widget for URLs, local files, and base64 data sources.
+
+    Use this for logos, product images, screenshots, and other visual content in
+    the dashboard. Local file paths are converted to inlined base64 data URIs so
+    they display correctly without requiring a separate static asset server.
+    """
 
     def _resolve_src(self, value: str) -> str:
         """Resolve a value into a browser-safe image source string.
@@ -38,9 +43,13 @@ def image(value: Any = "", **kwargs) -> ImageWidget:
 
     Args:
         value: Image source or reactive state containing the source.
-        **kwargs: Additional component arguments such as alt text.
+        **kwargs: Additional component arguments such as ``alt`` text.
 
     Returns:
-        An ImageWidget instance.
+        An ``ImageWidget`` instance.
+
+    Example:
+        hk.image("https://example.com/logo.png", alt="Brand logo")
+        hk.image("./images/device.png")
     """
     return ImageWidget(value, **kwargs)

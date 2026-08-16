@@ -1,0 +1,11 @@
+fastapi>=0.95.0
+uvicorn>=0.20.0
+websockets>=11.0
+paho-mqtt>=1.6.1
+pandas>=2.0.0
+
+[desktop]
+pywebview>=4.0.0
+
+[dev]
+pytest>=8.0.0

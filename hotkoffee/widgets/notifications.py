@@ -7,7 +7,12 @@ from hotkoffee.core.state import State
 
 
 class NotificationsWidget(Component):
-    """Bell-style notification panel for dashboard alerts and messages."""
+    """Bell-style notification panel for dashboard alerts and status messages.
+
+    This widget stores notifications in a reactive list and shows a badge count
+    whenever one or more entries are active. It is useful for background events,
+    save confirmations, warnings, and user feedback.
+    """
 
     def __init__(self, **kwargs):
         """Create a notifications widget bound to a reactive message list."""
@@ -89,7 +94,16 @@ class NotificationsWidget(Component):
 def notifications(**kwargs) -> NotificationsWidget:
     """Create a notification bell with a reactive alert panel.
 
+    Use this for save confirmations, warnings, and other background events that
+    should accumulate in a dropdown panel. Call ``.add()`` to insert a message,
+    ``.dismiss()`` to remove one, or ``.clear()`` to reset the list.
+
     Returns:
-        A NotificationsWidget instance that supports .add(), .dismiss(), and .clear().
+        A ``NotificationsWidget`` instance that supports ``.add()``,
+        ``.dismiss()``, and ``.clear()``.
+
+    Example:
+        bell = hk.notifications()
+        bell.add("Upload finished", level="success")
     """
     return NotificationsWidget(**kwargs)

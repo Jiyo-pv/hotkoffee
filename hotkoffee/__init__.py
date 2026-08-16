@@ -1,15 +1,24 @@
-"""
-HotKoffee — A Lightweight Reactive Web UI Framework for Python Dashboards & Apps.
+"""HotKoffee public API.
 
-Everything is exposed under a single namespace: import hotkoffee as hk.
+HotKoffee is a lightweight reactive UI framework for building interactive
+Python dashboards and web apps with a single, simple API.
 
-Quickstart Example:
+Typical usage pattern:
     import hotkoffee as hk
 
     count = hk.state(0)
+
+    def increment():
+        count.value += 1
+
     hk.text("Count:", count)
-    hk.button("Increment +1", on_click=lambda: setattr(count, 'value', count.value + 1))
+    hk.button("Increment +1", on_click=increment)
     hk.run()
+
+The package exposes widgets, layout containers, state helpers, CSV utilities,
+and the app runner from the top-level ``hk`` namespace. Most components can be
+bound to a reactive ``State`` object so that updating ``.value`` refreshes the
+browser automatically.
 """
 
 from hotkoffee.core.state import state, State

@@ -21,7 +21,11 @@ def _container_title_html(title: Any) -> str:
     return f'<div class="hk-title">{html.escape(title_text)}</div>'
 
 class ColumnContainer(Component):
-    """Vertical layout container for stacking widgets in a column."""
+    """Vertical layout container for stacking widgets one below another.
+
+    Use this when you want a section to read like a single column: controls,
+    text, inputs, and buttons appear in a top-to-bottom sequence.
+    """
 
     def render_html(self) -> str:
         """Render child widgets stacked vertically."""
@@ -38,14 +42,18 @@ class RowContainer(Component):
         return f'<div id="{self.id}" class="hk-widget hk-row">{children_html}</div>'
 
 class GridContainer(Component):
-    """CSS grid container for dashboard-style panel layouts."""
+    """CSS grid container for dashboard-style layouts.
+
+    Use a grid for multi-panel dashboards where several widgets should align in
+    a consistent column layout instead of a single stack.
+    """
 
     def __init__(self, value: Any = None, columns: int = 2, **kwargs):
         """Create a grid container.
 
         Args:
-            value: Optional title value shown above the grid.
-            columns: Number of columns in the grid.
+            value: Optional title shown above the grid.
+            columns: Number of grid columns to allocate.
             **kwargs: Extra component arguments.
         """
         self.columns = columns
@@ -58,7 +66,7 @@ class GridContainer(Component):
         return f'<div id="{self.id}" class="hk-widget hk-grid" style="grid-template-columns: repeat({self.columns}, 1fr);">{title_html}{children_html}</div>'
 
 class CardContainer(Component):
-    """Card wrapper for grouping dashboard widgets."""
+    """Card wrapper for grouping related dashboard widgets under one section."""
 
     def render_html(self) -> str:
         """Render the card and its child widgets."""
@@ -69,20 +77,36 @@ class CardContainer(Component):
 def column(title: Any = None, **kwargs) -> ColumnContainer:
     """Create a vertical layout container.
 
+    This is commonly used as a context manager to build a section with widgets
+    stacked from top to bottom.
+
     Args:
         title: Optional label shown above the column.
         **kwargs: Extra component arguments.
 
     Returns:
-        A ColumnContainer instance.
+        A ``ColumnContainer`` instance.
+
+    Example:
+        with hk.column("Controls"):
+            hk.text("Status")
+            hk.button("Run")
     """
     return ColumnContainer(title, **kwargs)
 
 def row(**kwargs) -> RowContainer:
     """Create a horizontal layout container.
 
+    Use this to position widgets side by side, such as labels next to inputs or
+    summaries next to charts.
+
     Returns:
-        A RowContainer instance.
+        A ``RowContainer`` instance.
+
+    Example:
+        with hk.row():
+            hk.text("Name:")
+            hk.input(name)
     """
     return RowContainer(**kwargs)
 
@@ -95,18 +119,32 @@ def grid(title: Any = None, columns: int = 2, **kwargs) -> GridContainer:
         **kwargs: Extra component arguments.
 
     Returns:
-        A GridContainer instance.
+        A ``GridContainer`` instance.
+
+    Example:
+        with hk.grid("Overview", columns=3):
+            hk.metric("CPU", cpu_usage)
+            hk.metric("Memory", mem_usage)
+            hk.metric("Disk", disk_usage)
     """
     return GridContainer(title, columns=columns, **kwargs)
 
 def card(title: Any = None, **kwargs) -> CardContainer:
-    """Create a card container for grouping dashboard widgets.
+    """Create a card container for grouping related dashboard widgets.
+
+    Cards provide a clean, bordered section for a block of content such as an
+    alert panel, settings panel, or summary area.
 
     Args:
         title: Optional label shown at the top of the card.
         **kwargs: Extra component arguments.
 
     Returns:
-        A CardContainer instance.
+        A ``CardContainer`` instance.
+
+    Example:
+        with hk.card("System"):
+            hk.status("Online", system_ok)
+            hk.chart(history)
     """
     return CardContainer(title, **kwargs)

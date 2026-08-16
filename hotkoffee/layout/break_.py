@@ -1,14 +1,17 @@
 from hotkoffee.core.component import Component
 
 class BreakWidget(Component):
-    """Horizontal divider line widget."""
+    """Simple divider widget used to separate blocks of content."""
+
     def render_html(self) -> str:
-        """Renders the divider as an HTML hr element."""
+        """Render the divider as an HTML horizontal rule."""
         return f'<hr id="{self.id}" class="hk-widget hk-divider" />'
 
 def break_(**kwargs) -> BreakWidget:
-    """
-    Renders a clean horizontal divider line / spacer.
+    """Insert a horizontal divider or visual spacer between sections.
+
+    Use this when a layout needs a clear break between a heading and the next
+    set of controls or content blocks.
 
     Example:
         hk.text("Section Header")

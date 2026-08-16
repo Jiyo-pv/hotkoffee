@@ -4,17 +4,25 @@ from typing import TypeVar, Generic, Callable, List, Any
 T = TypeVar("T")
 
 class State(Generic[T]):
-    """Reactive state wrapper used to drive HotKoffee widget updates.
+    """Reactive value container for HotKoffee components.
 
-    The value is stored behind a property so assigning to ``.value`` triggers
-    subscriptions and re-renders any widgets listening to the state.
+    A ``State`` object wraps any Python value and notifies all subscribed
+    listeners whenever ``.value`` is reassigned. Widgets that read a state
+    automatically re-render when the value changes, making it the core primitive
+    for building live dashboards.
+
+    Example:
+        count = hk.state(0)
+        count.value += 1
+        hk.text("Count:", count)
     """
 
     def __init__(self, initial_value: T):
         """Create a state container with an initial value.
 
         Args:
-            initial_value: The value to store in the state object.
+            initial_value: The starting value to store, such as a number, string,
+                list, dict, or DataFrame.
         """
         self._value = initial_value
         self._listeners: List[Callable[[T], None]] = []
@@ -22,7 +30,11 @@ class State(Generic[T]):
 
     @property
     def value(self) -> T:
-        """Return the current underlying value."""
+        """Return the current wrapped value.
+
+        Assigning a new value triggers subscriptions and any widgets bound to this
+        state refresh automatically.
+        """
         return self._value
 
     @value.setter
@@ -113,15 +125,20 @@ class State(Generic[T]):
 def state(initial_value: Any) -> State:
     """Create a new reactive state object.
 
+    This is the main way to build live UI values in HotKoffee. Pass the initial
+    value, then bind it into widgets and update ``state.value`` in response to
+    user actions, timers, sensors, or network events.
+
     Args:
         initial_value: Starting value for the state, such as a number, string,
-            list, dict, or DataFrame.
+            list, dict, DataFrame, or any Python object.
 
     Returns:
-        A State instance whose ``.value`` assignment triggers subscribers.
+        A ``State`` instance whose ``.value`` assignment triggers subscribers.
 
     Example:
-        count = hk.state(0)
-        count.value += 1
+        text = hk.state("Ready")
+        text.value = "Updated"
+        hk.text(text)
     """
     return State(initial_value)

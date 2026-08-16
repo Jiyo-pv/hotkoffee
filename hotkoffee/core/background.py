@@ -2,17 +2,19 @@ import threading
 from typing import Callable, Any
 
 def run_background(fn: Callable, *args: Any, **kwargs: Any) -> threading.Thread:
-    """
-    Runs a function continuously or asynchronously in a daemon background thread.
-    Useful for MQTT streams, polling sensors, live database feeds, etc.
+    """Run a worker function in a daemon background thread.
+
+    This is intended for long-running tasks such as polling APIs, reading sensor
+    streams, listening for MQTT updates, or refreshing data in the background
+    without blocking the user interface.
 
     Args:
-        fn (Callable): Worker function to execute in the background thread.
-        *args: Positional arguments passed to fn.
-        **kwargs: Keyword arguments passed to fn.
+        fn: Worker function to execute in the background thread.
+        *args: Positional arguments passed to ``fn``.
+        **kwargs: Keyword arguments passed to ``fn``.
 
     Returns:
-        threading.Thread: Started daemon Thread object.
+        A started daemon ``threading.Thread`` object.
 
     Example:
         def poll_sensors():

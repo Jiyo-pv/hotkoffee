@@ -5,10 +5,11 @@ from hotkoffee.core.state import State
 
 
 class MetricCardWidget(Component):
-    """Card-style metric widget for dashboard summaries.
+    """Summary card for a key value or KPI.
 
-    The widget displays a title and a numeric or text value, both of which may
-    come from reactive state.
+    This widget is useful for dashboards where you want a bold headline value
+    paired with a short label, such as temperature, revenue, user counts, or
+    uptime. Both the title and value can be reactive.
     """
 
     def __init__(self, title: Any = "Metric", value: Any = 0, **kwargs):
@@ -48,7 +49,10 @@ class MetricCardWidget(Component):
 
 
 def metric(title: Any = "Metric", value: Any = 0, **kwargs) -> MetricCardWidget:
-    """Create a metric card for a dashboard.
+    """Create a metric card for a dashboard KPI.
+
+    Use this for quick visual summaries such as current temperature, CPU usage,
+    number of items, or other high-value metrics.
 
     Args:
         title: The metric label shown above the value.
@@ -56,7 +60,7 @@ def metric(title: Any = "Metric", value: Any = 0, **kwargs) -> MetricCardWidget:
         **kwargs: Additional component arguments.
 
     Returns:
-        A MetricCardWidget instance.
+        A ``MetricCardWidget`` instance.
 
     Example:
         temp = hk.state(68)

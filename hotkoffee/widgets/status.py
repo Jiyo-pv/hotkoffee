@@ -5,10 +5,10 @@ from hotkoffee.core.state import State
 
 
 class StatusCardWidget(Component):
-    """Card-style status widget for boolean dashboard states.
+    """Boolean status indicator for a service, device, or system flag.
 
-    The widget displays a label and resolves to Active or Inactive from a truthy
-    or falsy value, which may be reactive.
+    The widget renders as an Active/Inactive card with a colored indicator.
+    It is useful for showing whether a worker, connection, or sensor is healthy.
     """
 
     def __init__(self, title: Any = "Status", value: Any = True, **kwargs):
@@ -56,6 +56,9 @@ class StatusCardWidget(Component):
 def status(title: Any = "Status", value: Any = True, **kwargs) -> StatusCardWidget:
     """Create a dashboard status card.
 
+    This is commonly used to display whether a service is online, a sensor is
+    healthy, or an operation completed successfully.
+
     Args:
         title: The status label displayed above the indicator.
         value: Boolean-like value controlling whether the card is Active or
@@ -63,7 +66,7 @@ def status(title: Any = "Status", value: Any = True, **kwargs) -> StatusCardWidg
         **kwargs: Additional component arguments.
 
     Returns:
-        A StatusCardWidget instance.
+        A ``StatusCardWidget`` instance.
 
     Example:
         online = hk.state(True)

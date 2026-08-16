@@ -53,18 +53,26 @@ class InputWidget(Component):
         return f'<input id="{self.id}" class="hk-widget hk-input" type="{input_type}" value="{current_val}" placeholder="{placeholder}"{readonly} />'
 
 def input(value: Any = None, on_change: Optional[Callable[[Any], None]] = None, **kwargs) -> InputWidget:
-    """Create a reactive input widget.
+    """Create a reactive input field.
+
+    The input is bound to ``value`` when that value is a ``State`` object. If the
+    browser sends a change or input event, the state is updated automatically and
+    ``on_change`` is called with the new value.
 
     Args:
-        value: State or initial value for the field.
+        value: Initial value or reactive ``State`` object bound to the field.
         on_change: Optional callback invoked with the new value after editing.
-        **kwargs: Additional HTML/input options such as type, placeholder, readonly.
+        **kwargs: Additional HTML/input options such as ``type``, ``placeholder``,
+            ``readonly``, and ``min``/``max`` for numeric controls.
 
     Returns:
-        An InputWidget bound to the provided value.
+        An ``InputWidget`` instance.
 
     Example:
         name = hk.state("World")
         hk.input(name, placeholder="Enter your name...")
+
+        amount = hk.state(10)
+        hk.input(amount, type="number", on_change=lambda v: print(v))
     """
     return InputWidget(value, on_change=on_change, **kwargs)
