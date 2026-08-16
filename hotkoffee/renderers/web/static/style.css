@@ -37,6 +37,182 @@
   margin: 0;
   padding: 0;
 }
+.hk-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--hk-radius, var(--radius-widget));
+  display: block;
+}
+
+#hk-toast-root {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.hk-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--hk-radius, var(--radius-widget));
+  padding: 12px 14px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  animation: hk-toast-in 0.18s ease-out;
+}
+
+.hk-toast-out {
+  opacity: 0;
+  transform: translateX(12px);
+  transition: opacity 0.18s ease-in, transform 0.18s ease-in;
+}
+
+.hk-toast-success { border-left-color: #22c55e; }
+.hk-toast-warning { border-left-color: #f59e0b; }
+.hk-toast-error   { border-left-color: #ef4444; }
+
+.hk-toast-text {
+  flex: 1;
+}
+
+.hk-toast-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hk-toast-close:hover {
+  color: var(--text-primary);
+}
+
+@keyframes hk-toast-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.hk-notifications {
+  position: relative;
+  display: inline-flex;
+}
+
+.hk-notif-bell {
+  position: relative;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 6px;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.hk-notif-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  border-radius: 999px;
+  min-width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.hk-notif-panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 300px;
+  max-height: 360px;
+  overflow-y: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--hk-radius, var(--radius-card));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 999;
+}
+
+.hk-notif-open .hk-notif-panel {
+  display: block;
+}
+
+.hk-notif-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.hk-notif-success { border-left-color: #22c55e; }
+.hk-notif-warning { border-left-color: #f59e0b; }
+.hk-notif-error   { border-left-color: #ef4444; }
+
+.hk-notif-text {
+  flex: 1;
+}
+
+.hk-notif-dismiss {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hk-notif-dismiss:hover {
+  color: var(--text-primary);
+}
+
+.hk-notif-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.hk-notif-clear-all {
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.hk-notif-clear-all:hover {
+  color: var(--text-primary);
+}
 
 body {
   background-color: var(--hk-body-color, var(--bg));
@@ -153,7 +329,15 @@ body {
   border-color: var(--hk-input-color, var(--accent));
   background-color: var(--surface);
 }
-
+.hk-checkbox {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  flex: 0 0 auto;
+  accent-color: var(--hk-input-color, var(--accent));
+  border-radius: 4px;
+  cursor: pointer;
+}
 .hk-table-wrapper {
   overflow-x: auto;
   border: 1px solid var(--border);
@@ -260,30 +444,34 @@ body {
 
 /* @media print styles for pristine paper / PDF export */
 @media print {
-  body {
-    background-color: #ffffff !important;
-    color: #111111 !important;
-    padding: 0 !important;
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
   }
 
-  .hk-card, .hk-table-wrapper, .hk-chart-container {
-    background: #ffffff !important;
-    border: 1px solid #e5e5e5 !important;
+  body {
+    padding: 0 !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+  }
+  .hk-button, .table-toolbar, .table-btn, .hk-print-btn {
+    display: none !important;
+  }
+  #hk-toast-root {
+    position: static !important;
+    max-width: 100% !important;
+    margin-bottom: 16px !important;
+  }
+
+  .hk-notif-panel {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
     box-shadow: none !important;
   }
 
-  .hk-table th {
-    background-color: #f4f4f5 !important;
-    color: #333333 !important;
-  }
-
-  .hk-table td {
-    color: #111111 !important;
-    border-bottom: 1px solid #e5e5e5 !important;
-  }
-
-  /* Hide interactive buttons & toolbars when printing */
-  .hk-button, .table-toolbar, .table-btn, .hk-print-btn {
+  .hk-notif-bell {
     display: none !important;
   }
 }

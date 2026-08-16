@@ -18,6 +18,8 @@
           handleDomUpdate(msg.payload);
         } else if (msg.type === 'chart_update') {
           handleChartUpdate(msg.payload);
+        } else if (msg.type === 'toast') {
+          handleToast(msg.payload);
         }
       } catch (err) {
         console.error('[HotKoffee] Message error:', err);
@@ -77,10 +79,46 @@
       tempDiv.innerHTML = html;
       const newElem = tempDiv.firstElementChild;
       if (newElem) {
+        if (existing.classList.contains('hk-notif-open')) {
+          newElem.classList.add('hk-notif-open');
+        }
         existing.replaceWith(newElem);
         initCharts(newElem);
       }
     }
+  }
+
+  function getToastRoot() {
+    let root = document.getElementById('hk-toast-root');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'hk-toast-root';
+      document.body.appendChild(root);
+    }
+    return root;
+  }
+
+  function handleToast(payload) {
+    if (!payload || !payload.message) return;
+    const { id, message, level, duration } = payload;
+    const root = getToastRoot();
+
+    const toastEl = document.createElement('div');
+    toastEl.id = id;
+    toastEl.className = `hk-toast hk-toast-${level || 'info'}`;
+    toastEl.innerHTML = `<span class="hk-toast-text">${message}</span><button class="hk-toast-close" aria-label="Close">&times;</button>`;
+
+    const remove = () => {
+      toastEl.classList.add('hk-toast-out');
+      setTimeout(() => toastEl.remove(), 200);
+    };
+
+    toastEl.querySelector('.hk-toast-close').addEventListener('click', remove);
+    if (duration && duration > 0) {
+      setTimeout(remove, duration);
+    }
+
+    root.appendChild(toastEl);
   }
 
   function handleChartUpdate(payload) {
@@ -225,6 +263,42 @@
       sendEvent('delete_row', tableId, { row: rowIndex });
       return;
     }
+
+    // 8. Notification Bell Toggle
+    const bellBtn = e.target.closest('.hk-notif-bell');
+    if (bellBtn) {
+      const widget = bellBtn.closest('.hk-notifications');
+      if (widget) widget.classList.toggle('hk-notif-open');
+      return;
+    }
+
+    // 9. Notification Dismiss (single)
+    const notifDismiss = e.target.closest('.hk-notif-dismiss');
+    if (notifDismiss) {
+      const widget = notifDismiss.closest('.hk-notifications');
+      const notifId = notifDismiss.getAttribute('data-notif-id');
+      if (widget && notifId) {
+        sendEvent('dismiss_notification', widget.id, { id: notifId });
+      }
+      return;
+    }
+
+    // 10. Notification Clear All
+    const clearAllBtn = e.target.closest('.hk-notif-clear-all');
+    if (clearAllBtn) {
+      const widgetId = clearAllBtn.getAttribute('data-notif-widget-id');
+      if (widgetId) {
+        sendEvent('clear_notifications', widgetId);
+      }
+      return;
+    }
+
+    // 11. Close open notification panel when clicking elsewhere
+    document.querySelectorAll('.hk-notifications.hk-notif-open').forEach(widget => {
+      if (!widget.contains(e.target)) {
+        widget.classList.remove('hk-notif-open');
+      }
+    });
   });
 
   // Global Input Binding

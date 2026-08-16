@@ -4,13 +4,13 @@
 
     [project]
     name = "hotkoffee"
-    version = "0.1.1"
+    version = "0.1.3"
     description = "A lightweight, reactive UI framework for building Python-based web dashboards and applications."
     readme = "README.md"
     requires-python = ">=3.8"
     license = { file = "LICENSE" }
     authors = [
-        { name = "Jiyo P V", email = "your-email@example.com" }
+        { name = "Jiyo P V", email = "jiyopv21@gmail.com" }
     ]
     keywords = ["web", "framework", "dashboard", "reactive", "ui", "fastapi"]
     classifiers = [

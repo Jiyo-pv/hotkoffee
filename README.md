@@ -13,7 +13,7 @@ Under the hood, hotkoffee is powered by FastAPI and WebSockets, giving you real-
 ## Features
 
 - **Reactive state** — `hk.state()` wraps any value; updating `.value` automatically re-renders everything bound to it.
-- **Widgets** — text, title, button, input, image, chart, table, and print button.
+- **Widgets** — text, title, button, input, image, chart, table, print button, toast, and notifications.
 - **Layouts** — `column`, `row`, `grid`, and `card` containers for structuring your UI.
 - **Auto-schema tables** — tables can start with zero columns and automatically detect and extend their schema as new fields stream in.
 - **CSV support** — read and save CSV data directly with `read_csv` / `save_csv`.
@@ -132,7 +132,22 @@ hk.run(desktop=True)
 More runnable examples are available in the [`examples/`](./examples) directory, including a CSV editor, an MQTT dashboard, and a theme builder demo.
 
 ---
+### Toasts and notifications
 
+```python
+import hotkoffee as hk
+
+with hk.row():
+    hk.title("Dashboard")
+    bell = hk.notifications()
+
+def on_save():
+    hk.toast("Saved!", type="success")
+    bell.add("File saved", level="success")
+
+hk.button("Save", on_click=on_save)
+hk.run()
+```
 ## Theming
 
 hotkoffee supports simple string-based theme configuration:
@@ -158,6 +173,8 @@ Configurable keys include `table`, `text`, `chart`, `button`, `input`, and `body
 | `hk.chart(...)` | Renders a chart |
 | `hk.table(...)` | Renders a data table with optional auto-schema and editing |
 | `hk.print_button(...)` | Renders a button that triggers printing |
+| `hk.toast(message, type=..., duration=...)` | Shows a transient toast notification (`info`/`success`/`warning`/`error`) |
+| `hk.notifications()` | Renders a bell icon with an unread badge and dropdown panel; call `.add(message, level=...)` to push entries |
 | `hk.column()` / `hk.row()` / `hk.grid()` / `hk.card()` | Layout containers (use as context managers) |
 | `hk.break_()` | Inserts a line break in the layout |
 | `hk.read_csv(...)` / `hk.save_csv(...)` | Read/write CSV data |

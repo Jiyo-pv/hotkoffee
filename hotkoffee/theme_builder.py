@@ -91,9 +91,9 @@ def build_theme_builder() -> None:
             hk.input(input_color, type="color", on_change=update_state(input_color))
             hk.text("Body")
             hk.input(body_color, type="color", on_change=update_state(body_color))
-            hk.text("Rounded corners")
-            hk.input(rounded, type="checkbox", on_change=update_rounded)
-
+            with hk.row():
+                hk.input(rounded, type="checkbox", on_change=update_rounded)
+                hk.text("Rounded corners")
         with hk.column("Preview"):
             hk.text("Sample text")
             hk.chart(

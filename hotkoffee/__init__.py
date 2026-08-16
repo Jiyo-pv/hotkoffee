@@ -31,7 +31,8 @@ from hotkoffee.layout.containers import column, row, grid, card
 from hotkoffee.layout.break_ import break_
 
 from hotkoffee.data.csv import read_csv, save_csv
-
+from hotkoffee.widgets.toast import toast
+from hotkoffee.widgets.notifications import notifications
 from hotkoffee.renderers.web.server import run
 
 __all__ = [
@@ -53,6 +54,8 @@ __all__ = [
     "row",
     "grid",
     "card",
+    "toast",
+    "notifications",
     "break_",
     "read_csv",
     "save_csv",
