@@ -49,26 +49,26 @@ from hotkoffee.core.state import state, State
 from hotkoffee.core.config import set_config
 from hotkoffee.core.background import run_background
 from hotkoffee.core.component import Component
-from hotkoffee.core.app import get_app
+from hotkoffee.core.app import get_app, Application
 from hotkoffee.core.rolling import push, RollingState
 
-from hotkoffee.widgets.text import text
-from hotkoffee.widgets.title import title
-from hotkoffee.widgets.chart import chart
-from hotkoffee.widgets.table import table
-from hotkoffee.widgets.button import button
-from hotkoffee.widgets.input import input
-from hotkoffee.widgets.image import image
-from hotkoffee.widgets.metric import metric
-from hotkoffee.widgets.status import status
-from hotkoffee.widgets.print_btn import print_button
+from hotkoffee.widgets.text import text, TextWidget
+from hotkoffee.widgets.title import title, TitleWidget
+from hotkoffee.widgets.chart import chart, ChartWidget
+from hotkoffee.widgets.table import table, TableWidget
+from hotkoffee.widgets.button import button, ButtonWidget
+from hotkoffee.widgets.input import input, InputWidget
+from hotkoffee.widgets.image import image, ImageWidget
+from hotkoffee.widgets.metric import metric, MetricCardWidget
+from hotkoffee.widgets.status import status, StatusCardWidget
+from hotkoffee.widgets.print_btn import print_button, PrintButtonWidget
+from hotkoffee.widgets.notifications import notifications, NotificationsWidget
 
 from hotkoffee.layout.containers import column, row, grid, card
 from hotkoffee.layout.break_ import break_
 
 from hotkoffee.data.csv import read_csv, save_csv
 from hotkoffee.widgets.toast import toast
-from hotkoffee.widgets.notifications import notifications
 from hotkoffee.renderers.web.server import run
 
 __all__ = [
@@ -79,23 +79,35 @@ __all__ = [
     "set_config",
     "run_background",
     "Component",
+    "Application",
     "get_app",
     "text",
+    "TextWidget",
     "title",
+    "TitleWidget",
     "chart",
+    "ChartWidget",
     "table",
+    "TableWidget",
     "button",
+    "ButtonWidget",
     "input",
+    "InputWidget",
     "image",
+    "ImageWidget",
     "metric",
+    "MetricCardWidget",
     "status",
+    "StatusCardWidget",
     "print_button",
+    "PrintButtonWidget",
     "column",
     "row",
     "grid",
     "card",
     "toast",
     "notifications",
+    "NotificationsWidget",
     "break_",
     "read_csv",
     "save_csv",
