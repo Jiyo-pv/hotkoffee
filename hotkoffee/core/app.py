@@ -27,6 +27,7 @@ class Application:
         self._update_listeners: List[Callable[[Any], None]] = []
         self._lock = threading.Lock()
         self.loop: Optional[asyncio.AbstractEventLoop] = None
+        
 
     @classmethod
     def get_instance(cls) -> 'Application':

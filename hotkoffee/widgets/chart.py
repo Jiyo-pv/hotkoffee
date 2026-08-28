@@ -39,8 +39,12 @@ class ChartWidget(Component):
             if "datasets" in val:
                 return val
         elif isinstance(val, (list, tuple)):
-            data = list(val)
-            labels = [f"#{i+1:02d}" for i in range(len(data))]
+            if val and isinstance(val[0], dict):
+                labels = [i["time"] for i in val]
+                data = [i["value"] for i in val]
+            else:
+                data = list(val)
+                labels = [str(i+1) for i in range(len(data))]
         elif hasattr(val, "columns"):
             try:
                 df = val
